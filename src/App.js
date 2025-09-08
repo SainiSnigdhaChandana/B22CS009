@@ -1,23 +1,26 @@
-import logo from './logo.svg';
 import './App.css';
+import { useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Login from './components/Login';
+import Register from './components/Register';
+import UrlShortener from './components/UrlShortener';
+import UrlStatistics from './components/UrlStatistics';
+import RedirectPage from './components/RedirectPage';
 
 function App() {
+  const [loggedIn, setLoggedIn] = useState(false);
+  const handleLogout = () => setLoggedIn(false);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>URL Shortener App</h1>
+      <Routes>
+        {!loggedIn && <Route path="/" element={<Login onLogin={() => setLoggedIn(true)} />} />}
+        <Route path="/register" element={<Register />} />
+        {loggedIn && <Route path="/" element={<UrlShortener onLogout={handleLogout} />} />}
+        {loggedIn && <Route path="/statistics" element={<UrlStatistics />} />}
+        <Route path="/:code" element={<RedirectPage />} />
+      </Routes>
     </div>
   );
 }
